@@ -5,8 +5,9 @@ const shell = require('electron').shell;
 const appData = require('./package.json');
 const utils = require('./js/utils.js');
 const userAgent = {
-  desktop: 'bilimini Desktop like Mozilla/233 (Windows NT or OSX) AppleWebKit like Gecko or not (Chrome/99 and Safari/99 both OK)',
-  mobile: 'bilimini Mobile like (iPhone or Android) whatever AppleWebKit/124.50 Mobile/BI233'
+  // B 站会校验 UA 的格式和 Chromium 主版本；旧的非标准伪造 UA 会被判定为浏览器过旧。
+  desktop: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36',
+  mobile: 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'
 };
 const videoUrlPrefix = 'https://www.bilibili.com/video/';
 const liveUrlPrefix  = 'https://live.bilibili.com/blanc/';
